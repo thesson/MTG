@@ -1,0 +1,44 @@
+name: Scryfall lookup
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Card name to look up (fuzzy match)"
+        required: false
+        default: "Black Lotus"
+      search:
+        description: "Scryfall search query (optional, e.g. c:red t:instant cmc<=1)"
+        required: false
+        default: ""
+      legality:
+        description: "Format to check legality for (optional, e.g. commander)"
+        required: false
+        default: ""
+  schedule:
+    # Weekly smoke test that the API is reachable and the script still works.
+    - cron: "0 12 * * 1"
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run Scryfall lookup
+        run: |
+          ARGS=()
+          if [ -n "${{ github.event.inputs.name }}" ]; then
+            ARGS+=(--name "${{ github.event.inputs.name }}")
+          fi
+          if [ -n "${{ github.event.inputs.search }}" ]; then
+            ARGS+=(--search "${{ github.event.inputs.search }}")
+          fi
+          if [ -n "${{ github.event.inputs.legality }}" ]; then
+            ARGS+=(--legality "${{ github.event.inputs.legality }}")
+          fi
+          python3 scripts/scryfall_lookup.py "${ARGS[@]}"
