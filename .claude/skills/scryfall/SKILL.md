@@ -1,6 +1,6 @@
 ---
 name: scryfall
-description: Look up live Magic: The Gathering card data (rules text, mana cost, prices, legality, images, rulings, sets) via the free Scryfall API. Use this skill whenever an MTG conversation touches a specific card, a card search ("all red instants under 2 mana", "green creatures with power 4+"), deck/format legality ("is Sol Ring legal in Commander?"), current prices, rulings, or anything where guessing from memory risks being wrong or outdated — card texts, prices, bannings, and set legality change over time, so prefer a live lookup over recalled knowledge whenever the API is reachable. Also use it for deckbuilding help, card image lookups, and bulk/set exploration.
+description: 'Look up live Magic: The Gathering card data (rules text, mana cost, prices, legality, images, rulings, sets) via the free Scryfall API. Use this skill whenever an MTG conversation touches a specific card, a card search ("all red instants under 2 mana", "green creatures with power 4+"), deck/format legality ("is Sol Ring legal in Commander?"), current prices, rulings, or anything where guessing from memory risks being wrong or outdated — card texts, prices, bannings, and set legality change over time, so prefer a live lookup over recalled knowledge whenever the API is reachable. Also use it for deckbuilding help, card image lookups, and bulk/set exploration.'
 ---
 
 # Scryfall MTG Card Lookup
